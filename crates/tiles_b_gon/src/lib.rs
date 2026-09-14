@@ -37,30 +37,42 @@ struct ServerPlugin {
     vtable: *const IServerPluginCallbacksVtable,
 }
 
+use std::sync::{Once, OnceLock};
 use portal2_sdk::Engine;
-unsafe extern "thiscall" fn plugin_load(_this: *mut c_void, _interface_factory: CreateInterfaceFn, _game_server_factory: CreateInterfaceFn) -> bool {
-    logger::init();
-    log::debug!("Hello!");
 
-    match portal2_sdk::Engine::initialize() {
-        Ok(instance_ref) => {
-            if let Some(cvar) = instance_ref.cvar_system().find_var("ui_transition_effect") {
-                cvar.set_value_int(0);
-                log::debug!("Done!");
-            }
-        }
-        Err(err) => {
-            log::debug!("Error!");
-            log::error!("Failed to initialize engine interfaces: {}", err);
-        }
+static ENGINE_REF: OnceLock<Option<&'static Engine>> = OnceLock::new();
+static INIT_LOGGER: Once = Once::new();
+
+fn get_engine() -> Option<&'static Engine> {
+    *ENGINE_REF.get_or_init(|| portal2_sdk::Engine::initialize().ok())
+}
+
+unsafe extern "thiscall" fn plugin_load(_this: *mut c_void, _interface_factory: CreateInterfaceFn, _game_server_factory: CreateInterfaceFn) -> bool {
+    let Some(engine) = get_engine() else {
+        INIT_LOGGER.call_once(|| {
+            logger::init();
+        });
+        log::error!("Failed to initialize engine interfaces.");
+        return false;
+    };
+
+    if let Some(cvar) = engine.cvar_system().find_var("ui_transition_effect") {
+        cvar.set_value_int(0);
+        engine.client().execute_client_cmd_unrestricted("echo tiles-b-gone: Plugin loaded");
     }
 
     true
 }
 
 unsafe extern "thiscall" fn plugin_unload(_this: *mut c_void) {
-    // technically
-    log::debug!("Unloaded!");
+    let Some(engine) = get_engine() else {
+        return;
+    };
+
+    if let Some(cvar) = engine.cvar_system().find_var("ui_transition_effect") {
+        cvar.set_value_int(1);
+        engine.client().execute_client_cmd_unrestricted("echo tiles-b-gone: Plugin unloaded");
+    }
 }
 
 unsafe extern "thiscall" fn server_activate(_this: *mut c_void, _entity_list: *const c_void, _entity_count: i32, _client_max: i32) {}

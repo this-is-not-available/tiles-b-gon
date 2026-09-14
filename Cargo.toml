@@ -9,15 +9,12 @@ panic = "abort"
 resolver = "2"
 members = [
     "crates/tiles_b_gon",
-
-    # Source Engine FFI bindings
-    "crates/portal2-sdk",
 ]
 
 [workspace.package]
 publish = false
 edition = "2024"
-version = "1.0.0"
+version = "1.1.0"
 
 [workspace.lints.rust] # For exploratory dev only.
 unused = { level = "allow", priority = -1 }
@@ -25,4 +22,4 @@ dead_code = { level = "allow", priority = -1 }
 
 [workspace.dependencies]
 log = "0.4"
-portal2-sdk = { path = "crates/portal2-sdk" }
+portal2-sdk = "1.0.0"

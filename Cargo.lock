@@ -43,9 +43,12 @@ dependencies = [
 
 [[package]]
 name = "portal2-sdk"
-version = "1.0.0"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "921987f43a60b23d269988e6fe0457a92dbabea17b8791e2935458b8138bf667"
 dependencies = [
  "bitflags",
+ "libc",
  "log",
  "windows",
 ]
@@ -138,7 +141,7 @@ dependencies = [
 
 [[package]]
 name = "tiles_b_gon"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "log",
  "portal2-sdk",
