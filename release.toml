@@ -4,14 +4,12 @@
 # Useful for quick installation instructions or general announcements.
 #-----
 release_notes_header = """
-## Tiles-b-gon v1.1.0
+## Tiles-b-gon v1.1.1
 
 Today I present to you a simple plugin to remove the tile animation from Portal 2's menus.
 
 ### Changes
-- `plugin_unload` now adds back the tile animation
-- Logging no longer creates unnecessary files
-- License has been changed to LGPL
+- Updated dependencies to fix the plugin not working
 
 ### Install
 Extract the .zip to the Portal 2 folder, making sure the Portal 2/portal2/addons folder is now populated

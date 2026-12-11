@@ -14,4 +14,4 @@ crate-type = ["cdylib"]
 simplelog = "0.12.2"
 
 log.workspace = true
-portal2-sdk = "1.0.0"
+portal2-sdk = "2.0.0"

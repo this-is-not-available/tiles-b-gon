@@ -65,6 +65,7 @@ unsafe extern "thiscall" fn plugin_load(_this: *mut c_void, _interface_factory: 
 }
 
 unsafe extern "thiscall" fn plugin_unload(_this: *mut c_void) {
+    // NOTE: this function should never be actually called as the plugin_unload command has been removed from Portal 2
     let Some(engine) = get_engine() else {
         return;
     };
