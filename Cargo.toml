@@ -22,4 +22,3 @@ dead_code = { level = "allow", priority = -1 }
 
 [workspace.dependencies]
 log = "0.4"
-portal2-sdk = "2.0.0"
